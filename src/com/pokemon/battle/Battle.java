@@ -168,22 +168,12 @@ public class Battle {
     }
 
     private void printBattleStatus() {
-        System.out.println("回合 " + turnCount);
-        System.out.println("==============================");
+        System.out.println("\n回合 " + turnCount);
+        System.out.println("══════════════════════════════════════════════════════════════════════════════════");
         
-        if (isWildBattle) {
-            System.out.println("\n野生宝可梦:");
-        } else {
-            System.out.println("\n" + opponent.getName() + " 的宝可梦:");
-        }
-        ConsoleUI.printPokemonBattleStatus(enemyPokemon);
+        ConsoleUI.printDualBattleScreen(playerPokemon, enemyPokemon, isWildBattle);
         
-        System.out.println("\n------------------------------");
-        
-        System.out.println("\n你的宝可梦:");
-        ConsoleUI.printPokemonBattleStatus(playerPokemon);
-        
-        System.out.println("\n==============================");
+        System.out.println("══════════════════════════════════════════════════════════════════════════════════");
     }
 
     private int showBattleMenu() {
