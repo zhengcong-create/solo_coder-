@@ -1662,4 +1662,94 @@ public class ConsoleUI {
             // 忽略异常
         }
     }
+
+    public static void printPokemonArt(String pokemonName) {
+        List<String> art = getPokemonArt(pokemonName, false);
+        
+        System.out.println();
+        for (String line : art) {
+            System.out.println(line);
+        }
+        System.out.println();
+    }
+
+    public static void printTrainerInfo(Trainer trainer) {
+        System.out.println();
+        System.out.println("  ╔══════════════════════════════════════════════════════════╗");
+        System.out.println("  ║                      训练师信息                            ║");
+        System.out.println("  ╠══════════════════════════════════════════════════════════╣");
+        System.out.println("  ║                                                          ║");
+        System.out.println("  ║  名称: " + padRight(trainer.getName(), 44) + "║");
+        System.out.println("  ║  称号: " + padRight(trainer.getTitle(), 44) + "║");
+        System.out.println("  ║  宝可梦数量: " + padRight(String.valueOf(trainer.getTeam().size()), 40) + "║");
+        
+        String difficultyStr = "未知";
+        switch (trainer.getDifficulty()) {
+            case 1: difficultyStr = "简单"; break;
+            case 2: difficultyStr = "普通"; break;
+            case 3: difficultyStr = "困难"; break;
+            case 4: difficultyStr = "专家"; break;
+        }
+        System.out.println("  ║  难度: " + padRight(difficultyStr, 44) + "║");
+        
+        String aiTypeStr = trainer.getAiType();
+        if (aiTypeStr != null) {
+            switch (aiTypeStr) {
+                case "random": aiTypeStr = "随机"; break;
+                case "aggressive": aiTypeStr = "激进"; break;
+                case "defensive": aiTypeStr = "防御"; break;
+                case "smart": aiTypeStr = "智能"; break;
+                case "expert": aiTypeStr = "专家"; break;
+            }
+        }
+        System.out.println("  ║  策略: " + padRight(aiTypeStr != null ? aiTypeStr : "未知", 44) + "║");
+        
+        System.out.println("  ║                                                          ║");
+        System.out.println("  ╠══════════════════════════════════════════════════════════╣");
+        System.out.println("  ║                      队伍成员                            ║");
+        System.out.println("  ╠══════════════════════════════════════════════════════════╣");
+        
+        for (int i = 0; i < trainer.getTeam().size(); i++) {
+            Pokemon pokemon = trainer.getTeam().get(i);
+            String info = (i + 1) + ". " + pokemon.getName() + " (Lv." + pokemon.getLevel() + ") - " + pokemon.getType();
+            System.out.println("  ║  " + padRight(info, 54) + "║");
+        }
+        
+        System.out.println("  ╚══════════════════════════════════════════════════════════╝");
+        System.out.println();
+    }
+
+    public static void printPokemonStats(Pokemon pokemon) {
+        System.out.println();
+        System.out.println("  ╔══════════════════════════════════════════════════════════╗");
+        System.out.println("  ║                    宝可梦详细信息                          ║");
+        System.out.println("  ╠══════════════════════════════════════════════════════════╣");
+        System.out.println("  ║                                                          ║");
+        System.out.println("  ║  名称: " + padRight(pokemon.getName(), 48) + "║");
+        System.out.println("  ║  等级: " + padRight(String.valueOf(pokemon.getLevel()), 48) + "║");
+        System.out.println("  ║  属性: " + padRight(pokemon.getType().toString(), 48) + "║");
+        System.out.println("  ║                                                          ║");
+        System.out.println("  ╠══════════════════════════════════════════════════════════╣");
+        System.out.println("  ║                      基础属性                            ║");
+        System.out.println("  ╠══════════════════════════════════════════════════════════╣");
+        System.out.println("  ║  HP:     " + padRight(pokemon.getMaxHp() + " (" + pokemon.getCurrentHp() + ")", 44) + "║");
+        System.out.println("  ║  攻击:   " + padRight(String.valueOf(pokemon.getAttack()), 48) + "║");
+        System.out.println("  ║  防御:   " + padRight(String.valueOf(pokemon.getDefense()), 48) + "║");
+        System.out.println("  ║  特攻:   " + padRight(String.valueOf(pokemon.getSpecialAttack()), 48) + "║");
+        System.out.println("  ║  特防:   " + padRight(String.valueOf(pokemon.getSpecialDefense()), 48) + "║");
+        System.out.println("  ║  速度:   " + padRight(String.valueOf(pokemon.getSpeed()), 48) + "║");
+        System.out.println("  ║                                                          ║");
+        System.out.println("  ╠══════════════════════════════════════════════════════════╣");
+        System.out.println("  ║                        技能                              ║");
+        System.out.println("  ╠══════════════════════════════════════════════════════════╣");
+        
+        for (int i = 0; i < pokemon.getMoves().size(); i++) {
+            Move move = pokemon.getMoves().get(i);
+            String moveInfo = (i + 1) + ". " + move.getName() + " (" + move.getType() + ") - 威力:" + move.getPower() + " 命中:" + move.getAccuracy() + "%";
+            System.out.println("  ║  " + padRight(moveInfo, 54) + "║");
+        }
+        
+        System.out.println("  ╚══════════════════════════════════════════════════════════╝");
+        System.out.println();
+    }
 }
